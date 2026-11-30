@@ -1,0 +1,1227 @@
+/*======================================================
+   VISHODHANAM - SERENIC THEME ENHANCEMENTS & COMPATIBILITY
+   100% Fidelity with Serenic style.css & bootstrap.min.css
+   ELIMINATES ALL OVERLAPS / GUARANTEES PERFECT LAYOUT
+======================================================*/
+
+/* Ensure all images and reveal wrappers are 100% visible */
+.reveal {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+.reveal img {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  width: 100% !important;
+}
+
+.image-anime {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.image-anime img {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+
+/* 1. Header & Logo Alignment (High Contrast Brand Lockup) */
+.header-logo {
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo-lockup {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  text-decoration: none !important;
+}
+
+.logo-icon-img {
+  height: 56px !important;
+  max-height: 60px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+  transition: transform 0.3s ease;
+}
+
+.brand-logo-lockup:hover .logo-icon-img {
+  transform: scale(1.05);
+}
+
+.logo-text-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.logo-brand-title {
+  font-family: var(--title-font);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #FFFFFF !important;
+  line-height: 1.1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.logo-brand-sub {
+  font-family: var(--text-font);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--primary-color) !important;
+  text-transform: uppercase;
+  margin-top: 3px;
+  display: block;
+}
+
+/* Mobile Hamburger with MENU Label - STRICTLY HIDDEN ON DESKTOP */
+.mobile-menu-btn {
+  display: none !important;
+}
+
+@media (min-width: 992px) {
+  .mobile-menu-btn {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .mobile-menu-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: rgba(194, 243, 97, 0.15) !important;
+    border: 1px solid rgba(194, 243, 97, 0.45) !important;
+    border-radius: 30px !important;
+    padding: 8px 18px !important;
+    color: var(--primary-color) !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+  }
+}
+
+.mobile-menu-btn:hover {
+  background: var(--primary-color) !important;
+  color: #0F0C19 !important;
+  border-color: var(--primary-color) !important;
+}
+
+.menu-btn-label {
+  font-family: var(--title-font);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Floating Transparent Header (Serenic Template Fidelity) */
+.serinic-header-area.style-two {
+  background: transparent !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  padding: 24px 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Ensure Serenic Nav Pill is cleanly centered without negative-margin collision */
+.serinic-header-area.style-two .header-menu {
+  display: flex;
+  justify-content: center;
+}
+
+.serinic-header-area.style-two .nav_scroll {
+  margin-left: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 35px !important;
+  background: rgba(15, 12, 25, 0.75) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 40px !important;
+}
+
+/* Active Nav Link Marker */
+.header-menu ul li.current>a,
+.header-menu ul li a.active {
+  color: var(--primary-color) !important;
+}
+
+.header-menu ul li.current>a::after,
+.header-menu ul li a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--primary-color);
+  border-radius: 2px;
+}
+
+/* Sticky Header Enhancement */
+.serinic-header-area.sticky-active {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(15, 12, 25, 0.95) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 12px 0 !important;
+  transition: all 0.35s ease;
+}
+
+/* 2. Hero Section Title & Card (Fluid Clamp, Zero Text-Card Collision) */
+.hero-section-two .hero_content h2 {
+  font-size: clamp(38px, 5.2vw, 82px) !important;
+  line-height: 1.15 !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.hero-section-two .hero_content h2 span {
+  display: inline-block;
+  padding: 2px 16px;
+  height: auto !important;
+  line-height: inherit;
+  border-radius: 12px;
+}
+
+.hero-section-two .hero-desc {
+  width: 100% !important;
+  max-width: 620px;
+}
+
+.hero-section-two .hero-card-wrapper {
+  float: none !important;
+  margin-left: auto;
+  max-width: 330px;
+}
+
+.hero-section-two .hero-card {
+  width: 100%;
+}
+
+.hero-section-two .card-img img {
+  height: 280px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* 3. Project / Hardware Section Glass Card (Frosted Glass Light Card - Serenic Template Fidelity) */
+.project-section-two .project-box {
+  height: auto !important;
+  min-height: 280px;
+  max-width: 580px;
+  width: 90%;
+  padding: 36px 40px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(25px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 24px !important;
+}
+
+.project-section-two .project-content h3 {
+  font-size: clamp(24px, 2.5vw, 36px) !important;
+  line-height: 1.25 !important;
+  color: #0F0C19 !important;
+  font-weight: 800 !important;
+}
+
+.project-section-two .project-content p {
+  margin: 16px 0 24px !important;
+  font-size: 16.5px !important;
+  line-height: 1.65 !important;
+  color: #222222 !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+
+/* Service Section - Equal Height 4-Card Alignment (Guarantees Symmetric Cards & Aligned Buttons) */
+.service-section-one .single-service-box {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.service-section-one .single-service-box .service-content {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+.service-section-one .single-service-box .service-desc {
+  flex: 1 1 auto !important;
+}
+
+.project-section-two .project-thumb img {
+  min-height: 480px;
+  max-height: 540px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* 4. Decorative Background Shapes (Hidden to prevent dummy watermark overlays) */
+.award-effient,
+.award-shape,
+.about-shape,
+.work-infor-effiect1,
+.work-infor-effiect2,
+.faq-effiect {
+  display: none !important;
+}
+
+/* Guarantee title and animation elements are 100% visible */
+.title-anim,
+.text-anime-3,
+.hero-title,
+.text-effect {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* 5. Inner Pages Breadcrumb Section */
+.breadcumb-section {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  height: 480px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: -110px !important;
+  padding: 160px 0px 80px !important;
+}
+
+.breadcumb-content h1 {
+  font-size: clamp(38px, 5vw, 68px) !important;
+  line-height: 1.15 !important;
+}
+
+.breadcumb-content p {
+  max-width: 720px;
+  margin: 0 auto 30px !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+
+/* 6. Mobile Drawer */
+.mobile-nav-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 320px;
+  height: 100vh;
+  background: #14121E;
+  z-index: 2000;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-left: 1px solid rgba(194, 243, 97, 0.25);
+  box-shadow: -15px 0 40px rgba(0, 0, 0, 0.7);
+  transition: right 0.35s ease;
+}
+
+.mobile-nav-drawer.open {
+  right: 0;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1999;
+}
+
+.drawer-close-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.mobile-nav-links a {
+  color: #fff;
+  font-family: var(--title-font);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mobile-nav-links a:hover,
+.mobile-nav-links a.active {
+  color: var(--primary-color);
+  padding-left: 8px;
+}
+
+/* 7. Interactive Tabs Component */
+.hardware-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.hardware-tab-btn {
+  padding: 12px 26px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--title-font);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hardware-tab-btn.active,
+.hardware-tab-btn:hover {
+  background: var(--primary-color);
+  color: #0F0C19;
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 20px rgba(194, 243, 97, 0.3);
+}
+
+/* 8. Technical Specs Table */
+.specs-table-wrapper {
+  background: #171522;
+  border: 1px solid rgba(194, 243, 97, 0.2);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 40px;
+  overflow-x: auto;
+}
+
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specs-table th {
+  padding: 16px 20px;
+  font-family: var(--title-font);
+  font-size: 15px;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  border-bottom: 2px solid rgba(194, 243, 97, 0.3);
+}
+
+.specs-table td {
+  padding: 16px 20px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.specs-table tr:hover td {
+  background: rgba(194, 243, 97, 0.04);
+}
+
+.specs-table td.spec-title {
+  font-weight: 700;
+  color: #fff;
+  width: 32%;
+}
+
+/* 9. Media Gallery Grid */
+.media-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.media-gallery-card {
+  background: #171522;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.media-gallery-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.media-card-thumb {
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+  background: #0D0C13;
+}
+
+.media-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.media-gallery-card:hover .media-card-thumb img {
+  transform: scale(1.06);
+}
+
+.media-card-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(15, 12, 25, 0.85);
+  border: 1px solid rgba(194, 243, 97, 0.4);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  color: var(--primary-color);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.media-card-content {
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.media-card-content h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.media-card-content p {
+  font-size: 13px;
+  color: var(--text-color);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* 10. Lightbox Modal */
+.lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.lightbox-box {
+  max-width: 900px;
+  width: 100%;
+  background: #171522;
+  border: 1px solid rgba(194, 243, 97, 0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.lightbox-box img {
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  background: #09080E;
+}
+
+.lightbox-info {
+  padding: 20px 24px;
+}
+
+/* 11. Modal Overlay & Dialog */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content-box {
+  background: #171522;
+  border: 1px solid rgba(194, 243, 97, 0.3);
+  border-radius: 24px;
+  max-width: 580px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px;
+  position: relative;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+  animation: modalFadeIn 0.3s ease;
+}
+
+.modal-content-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content-box::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+}
+
+.modal-content-box::-webkit-scrollbar-thumb {
+  background: rgba(194, 243, 97, 0.35);
+  border-radius: 8px;
+}
+
+.modal-content-box::-webkit-scrollbar-thumb:hover {
+  background: #C2F361;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-close-btn:hover {
+  background: var(--primary-color);
+  color: #0F0C19;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.form-input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.form-input-group input,
+.form-input-group select,
+.form-input-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: #0E0D14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+  font-family: var(--text-font);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.form-input-group input:focus,
+.form-input-group select:focus,
+.form-input-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 15px rgba(194, 243, 97, 0.2);
+}
+
+/* 12. Global Typography Hierarchy (Unified H1-H6) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--title-font) !important;
+  color: var(--title-color);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: clamp(30px, 3.8vw, 52px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(24px, 2.8vw, 40px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(19px, 2vw, 26px) !important;
+  line-height: 1.25 !important;
+}
+
+h4 {
+  font-size: clamp(15px, 1.6vw, 20px) !important;
+  line-height: 1.3 !important;
+}
+
+h5 {
+  font-size: 17px !important;
+  line-height: 1.35 !important;
+}
+
+h6 {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+/* 13. About Section Layout & Photo Fixes (Zero 90% zoom breakages) */
+.about-section-one {
+  background: var(--bg-color4);
+  padding: 100px 0px 100px !important;
+  position: relative;
+  z-index: 1;
+}
+
+.about-section-one .about-thumb img {
+  clip-path: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+  object-fit: cover !important;
+  width: 100% !important;
+}
+
+.about-section-one .about-tag-list ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  grid-template-columns: none !important;
+  padding: 0 !important;
+  margin: 20px 0 !important;
+}
+
+.about-section-one .about-tag-list ul li {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50px;
+  padding: 6px 18px !important;
+  list-style: none;
+}
+
+.about-section-one .about-tag-list ul li a {
+  color: var(--title-color) !important;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.about-lead-title {
+  font-size: clamp(22px, 2.5vw, 34px) !important;
+  line-height: 1.35 !important;
+  color: var(--title-color) !important;
+  font-weight: 600 !important;
+  margin-bottom: 24px !important;
+}
+
+/* 14. Modern FAQ Accordion (Centered Toggle Badges / Zero Clipping) */
+.tab_container .accordion {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.faq-accordion-item {
+  list-style: none !important;
+  margin-bottom: 14px !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  background: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+  transition: all 0.3s ease !important;
+}
+
+.faq-accordion-item.is-active {
+  border-color: rgba(194, 243, 97, 0.9) !important;
+  box-shadow: 0 6px 22px rgba(194, 243, 97, 0.15) !important;
+}
+
+.faq-accordion-btn {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 18px 24px !important;
+  background: #0F0C19 !important;
+  color: #ffffff !important;
+  border: none !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  gap: 16px !important;
+  border-radius: 14px !important;
+  transition: background 0.3s ease !important;
+}
+
+.faq-accordion-btn:hover {
+  background: #1A152B !important;
+}
+
+.faq-question-title {
+  font-family: var(--title-font) !important;
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  flex: 1 !important;
+}
+
+.faq-badge-icon {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(194, 243, 97, 0.2) !important;
+  border: 1px solid rgba(194, 243, 97, 0.45) !important;
+  color: var(--primary-color) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+}
+
+.faq-accordion-btn.is-active .faq-badge-icon {
+  background: var(--primary-color) !important;
+  color: #0F0C19 !important;
+}
+
+.faq-body-text {
+  padding: 18px 24px 22px !important;
+  background: #F9FAF5 !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  color: var(--text-color) !important;
+  margin: 0 !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 15. Responsive Breakpoints & Mobile Header Override */
+@media (max-width: 991px) {
+
+  /* Override responsive.css line 681 which hid the header! */
+  .serinic-header-area,
+  .serinic-header-area.style-two {
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 1000 !important;
+    background: rgba(15, 12, 25, 0.98) !important;
+    backdrop-filter: blur(16px) !important;
+    padding: 12px 0 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  .logo-brand-title {
+    font-size: 17px !important;
+  }
+
+  .logo-icon-img {
+    height: 42px !important;
+    max-height: 42px !important;
+  }
+
+  .logo-brand-sub {
+    font-size: 8.5px !important;
+    letter-spacing: 1.2px !important;
+  }
+
+  .media-gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .media-gallery-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .project-section-two .project-box {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin-top: 15px;
+  }
+
+  .mobile-menu-btn {
+    padding: 6px 14px !important;
+  }
+
+  .menu-btn-label {
+    font-size: 11px !important;
+  }
+}
+
+/* 16. Service Button Dark Text & High Contrast Fix */
+.service-section-one .service-btn {
+  color: #0F0C19 !important;
+  font-weight: 700 !important;
+  font-size: 14.5px !important;
+  background: #FFFFFF !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 24px !important;
+  border-radius: 30px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+.service-section-one .service-btn i {
+  color: #0F0C19 !important;
+  margin-left: 6px !important;
+  transition: transform 0.3s ease !important;
+}
+
+.service-section-one .service-btn:hover {
+  background: var(--primary-color) !important;
+  color: #0F0C19 !important;
+  transform: translateY(-2px) !important;
+}
+
+.service-section-one .service-btn:hover i {
+  color: #0F0C19 !important;
+  transform: translateX(4px) !important;
+}
+
+/* 17. Awards Section Typography Refinement (-2px) */
+.awards-section-one .section-title h1 {
+  font-size: 43px !important;
+  line-height: 52px !important;
+}
+
+.awards-section-one .award-item h2 {
+  font-size: 22px !important;
+  line-height: 32px !important;
+}
+
+@media (max-width: 991px) {
+  .awards-section-one .section-title h1 {
+    font-size: 34px !important;
+    line-height: 42px !important;
+  }
+
+  .awards-section-one .award-item h2 {
+    font-size: 20px !important;
+    line-height: 28px !important;
+  }
+}
+
+/* 18. Blog Section Equal Height Alignment */
+.blog-section-one .single-blog-box {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  border-radius: 20px !important;
+}
+
+.blog-section-one .blog-thumb img {
+  width: 100% !important;
+  height: 230px !important;
+  object-fit: cover !important;
+  border-radius: 15px !important;
+}
+
+.blog-section-one .blog-content {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.blog-section-one .blog-title {
+  min-height: 68px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+}
+
+.blog-section-one .blog-bottom {
+  margin-top: auto !important;
+}
+
+/* 19. Footer Email Alignment & Clean Spacing */
+.main-footer-one .contact-info .email-address a {
+  padding: 0 !important;
+  font-size: 15.5px !important;
+  color: #C2F361 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  word-break: break-all !important;
+}
+
+.main-footer-one .contact-info .email-address a:hover {
+  color: #FFFFFF !important;
+}
+
+.main-footer-one .contact-info .email-text a {
+  font-size: 15px !important;
+}
+
+/* 20. Inner Page Breadcrumb & Header Clean Floating Alignment */
+.breadcumb-section {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: 0 !important;
+  padding-top: 200px !important;
+  padding-bottom: 90px !important;
+  min-height: 440px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+@media (max-width: 991px) {
+  .breadcumb-section {
+    padding-top: 130px !important;
+    padding-bottom: 60px !important;
+    min-height: 350px !important;
+  }
+}
+
+/* 21. About Us Stat Cards Hover Effects */
+.stat-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(194, 243, 97, 0.8) !important;
+}
+
+/* 22. Our Impact Field Photo Hover & Responsive */
+.our-impact-section .impact-thumb {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.our-impact-section .impact-thumb:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* 23. Dark Background Heading & Text Luminosity (Media Page) */
+.media-page-view .section-title h1,
+.media-page-view .title-anim {
+  color: #FFFFFF !important;
+}
+
+.media-page-view .sec-title p {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Light sections on Products & Home: Keep titles deep dark #0F0C19 */
+.service-section-one .section-title h1,
+.service-section-one .title-anim,
+.process-section-two .section-title h2,
+.process-section-two .title-anim {
+  color: #0F0C19 !important;
+}
+
+/* 24. Dot Spacing in Sub-title Badges (Clean Gap Across All Sections and Pages) */
+.section-sub-title .sub-title-2 {
+  padding-left: 20px !important;
+  position: relative !important;
+  display: inline-block !important;
+}
+
+.section-sub-title .sub-title-2::before {
+  content: '' !important;
+  position: absolute !important;
+  width: 6px !important;
+  height: 6px !important;
+  background-color: currentColor !important;
+  border-radius: 50% !important;
+  left: 0px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* 25. Footer Bottom Clean Spacing (Eliminate Extra Bottom Gap) */
+footer.main-footer-one,
+footer.main-footer-one.two {
+  padding-bottom: 0px !important;
+}
+
+.main-footer-one .main-footer-section {
+  padding-bottom: 25px !important;
+}
+
+.main-footer-one .footer-bottom {
+  padding-top: 15px !important;
+  padding-bottom: 0px !important;
+}
+
+.main-footer-one .footer-bottom .copyright-text {
+  padding: 14px 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 26. Contact Page Form & Card Enhancements */
+.contact-section input:focus,
+.contact-section textarea:focus {
+  border-color: #2E7D32 !important;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12) !important;
+  background: #FFFFFF !important;
+}
+
+.contact-section button[type="submit"]:hover {
+  background: #2E7D32 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 25px rgba(46, 125, 50, 0.35) !important;
+}
+
+/* 27. Page Banner Action Button Signature Sweep Animation with White Text on Hover */
+.breadcumb-content a.page-banner-btn,
+.breadcumb-content a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  background: var(--primary-color, #C2F361) !important;
+  color: #0F0C19 !important;
+  border-radius: 35px !important;
+  padding: 10px 14px 10px 30px !important;
+  font-weight: 700 !important;
+  font-size: 15.5px !important;
+  text-decoration: none !important;
+  transition: all 0.35s ease !important;
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  box-shadow: 0 6px 22px rgba(194, 243, 97, 0.35) !important;
+  border: 1px solid rgba(194, 243, 97, 0.8) !important;
+}
+
+.breadcumb-content a.page-banner-btn::after,
+.breadcumb-content a::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  background-color: #0F0C19 !important;
+  border-radius: 35px !important;
+  height: 100% !important;
+  width: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform: translate(-100%, 0) rotate(10deg) !important;
+  transform-origin: top left !important;
+  transition: 0.3s transform ease-out !important;
+  will-change: transform !important;
+  z-index: -1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.breadcumb-content a.page-banner-btn:hover::after,
+.breadcumb-content a:hover::after {
+  transform: translate(0, 0) !important;
+}
+
+.breadcumb-content a.page-banner-btn:hover,
+.breadcumb-content a:hover {
+  color: #FFFFFF !important;
+  border-color: #0F0C19 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.breadcumb-content a.page-banner-btn i,
+.breadcumb-content a i {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  background: #FFFFFF !important;
+  color: #0F0C19 !important;
+  border-radius: 50% !important;
+  text-align: center !important;
+  font-size: 13px !important;
+  margin-left: 6px !important;
+  transition: all 0.3s ease !important;
+}
+
+.breadcumb-content a.page-banner-btn:hover i,
+.breadcumb-content a:hover i {
+  background: var(--primary-color, #C2F361) !important;
+  color: #0F0C19 !important;
+  transform: translateX(4px) !important;
+}

@@ -1,0 +1,10 @@
+{
+  "name": "vishodhanam-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix vishodhanam-app run dev",
+    "build": "npm --prefix vishodhanam-app run build",
+    "preview": "npm --prefix vishodhanam-app run preview"
+  }
+}
