@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export default function Header({ activePage, onNavigate, onOpenQuote }) {
   const [isSticky, setIsSticky] = useState(false);
@@ -43,8 +43,8 @@ export default function Header({ activePage, onNavigate, onOpenQuote }) {
         <div className="auto-container">
           <div className="row align-items-center">
             {/* Logo Column */}
-            <div className="col-xl-4 col-lg-3 col-7">
-              <div className="header-logo" style={{ paddingLeft: '15px' }}>
+            <div className="col-xl-4 col-lg-3 col-8">
+              <div className="header-logo">
                 <a
                   className="active_logo brand-logo-lockup"
                   href="#home"
@@ -90,9 +90,9 @@ export default function Header({ activePage, onNavigate, onOpenQuote }) {
             </div>
 
             {/* Quote Button & Mobile Hamburger */}
-            <div className="col-xl-3 col-lg-3 col-5 text-end">
+            <div className="col-xl-3 col-lg-3 col-4 text-end">
               <div className="d-flex align-items-center justify-content-end gap-3">
-                <div className="header-btn d-none d-sm-block">
+                <div className="header-btn d-none d-lg-block">
                   <a
                     href="#contact"
                     onClick={(e) => {
@@ -114,8 +114,11 @@ export default function Header({ activePage, onNavigate, onOpenQuote }) {
                   onClick={() => setMobileMenuOpen(true)}
                   aria-label="Open mobile menu"
                 >
-                  <span className="menu-btn-label">MENU</span>
-                  <Menu size={20} />
+                  <span className="serenic-hamburger" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
                 </button>
               </div>
             </div>

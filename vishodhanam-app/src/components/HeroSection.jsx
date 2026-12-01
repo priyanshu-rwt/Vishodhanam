@@ -7,8 +7,7 @@ export default function HeroSection({ onOpenQuote, onNavigate }) {
       style={{
         backgroundImage: 'linear-gradient(rgba(15, 12, 25, 0.7), rgba(15, 12, 25, 0.88)), url(/assets/images/vishodhanam/smart_city_hero_bg.jpg)',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        padding: '290px 0px 120px'
+        backgroundPosition: 'center'
       }}
     >
       <div className="auto-container">
@@ -51,54 +50,15 @@ export default function HeroSection({ onOpenQuote, onNavigate }) {
               <h2 className="hero-title">
                 Clean Smart Cities
               </h2>
-              <div
-                className="hero-bottom-content"
-                style={{
-                  display: 'flex',
-                  alignItems: 'stretch',
-                  gap: '24px',
-                  marginTop: '32px'
-                }}
-              >
-                <div
-                  className="hero-item"
-                  style={{
-                    width: '230px',
-                    minWidth: '210px',
-                    alignSelf: 'stretch',
-                    borderRadius: '16px',
-                    overflow: 'hidden',
-                    border: '1px solid rgba(194, 243, 97, 0.35)',
-                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
-                    flexShrink: 0,
-                    display: 'flex'
-                  }}
-                >
+              <div className="hero-bottom-content">
+                <div className="hero-item">
                   <img
                     src="/assets/images/vishodhanam/smartbin_hardware_front.jpg"
                     alt="Vishodhanam AI Sorting Mechanism"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </div>
-                <div
-                  className="bottom-content"
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    flex: 1
-                  }}
-                >
-                  <p
-                    className="hero-desc"
-                    style={{
-                      margin: '0 0 22px 0',
-                      color: 'rgba(255, 255, 255, 0.95)',
-                      fontSize: '17.5px',
-                      lineHeight: '1.7',
-                      fontWeight: 400
-                    }}
-                  >
+                <div className="bottom-content">
+                  <p className="hero-desc">
                     Over 200M tons of annual waste with 80% unsegregated at source in India. Vishodhanam by WasteBin Solutions delivers automated optical AI sorting, 4-way segregation, hydraulic compaction, and commercial DOOH media.
                   </p>
                   <div className="hero-btn wow fadeInUp">

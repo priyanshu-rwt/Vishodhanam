@@ -150,7 +150,7 @@ export default function QuoteModal({ isOpen, onClose }) {
             </p>
 
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div className="quote-form-grid">
                 <div>
                   <label style={{ fontSize: '12.5px', fontWeight: 600, color: 'rgba(255, 255, 255, 0.85)', marginBottom: '5px', display: 'block' }}>
                     Full Name *
@@ -200,7 +200,7 @@ export default function QuoteModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div className="quote-form-grid">
                 <div>
                   <label style={{ fontSize: '12.5px', fontWeight: 600, color: 'rgba(255, 255, 255, 0.85)', marginBottom: '5px', display: 'block' }}>
                     Phone Number (Digits only) *
@@ -256,7 +256,7 @@ export default function QuoteModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div className="quote-form-grid">
                 <div>
                   <label style={{ fontSize: '12.5px', fontWeight: 600, color: 'rgba(255, 255, 255, 0.85)', marginBottom: '5px', display: 'block' }}>
                     Sector / Environment

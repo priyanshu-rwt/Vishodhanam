@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Preloader from './components/Preloader';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import QuoteModal from './components/QuoteModal';
@@ -44,6 +45,9 @@ export default function App() {
 
   return (
     <div className="vishodhanam-app-root">
+      {/* Serenic Preloader on initial load */}
+      <Preloader />
+
       {/* Top Sticky Navigation with 5 Pages */}
       <Header
         activePage={activePage}
