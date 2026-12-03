@@ -1478,6 +1478,15 @@ body,
   .modal-content-box {
     padding: 24px 18px !important;
   }
+
+  .pillars-section,
+  .deployments-section {
+    padding: 58px 0 !important;
+  }
+
+  .impact-content {
+    padding-left: 0 !important;
+  }
 }
 
 @media (max-width: 390px) {
