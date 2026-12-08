@@ -12,29 +12,41 @@ import MediaPage from './pages/MediaPage';
 import ContactPage from './pages/ContactPage';
 import AdminPanelPage from './pages/AdminPanelPage';
 
+function resolvePageFromLocation() {
+  if (typeof window === 'undefined') return 'home';
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const target = hash || path;
+  if (target === 'panel' || target === 'admin') return 'admin';
+  if (['home', 'about', 'products', 'media', 'contact'].includes(target)) return target;
+  return 'home';
+}
+
 export default function App() {
-  const [activePage, setActivePage] = useState('home');
+  const [activePage, setActivePage] = useState(resolvePageFromLocation);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
 
-  // Sync with URL hash if present
+  // Sync with URL hash or pathname (/admin, /#admin, etc.)
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (hash === 'panel' || hash === 'admin') {
-        setActivePage('admin');
-      } else if (['home', 'about', 'products', 'media', 'contact'].includes(hash)) {
-        setActivePage(hash);
-      }
+    const handleRouteChange = () => {
+      setActivePage(resolvePageFromLocation());
     };
 
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', handleRouteChange);
+    window.addEventListener('popstate', handleRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', handleRouteChange);
+      window.removeEventListener('popstate', handleRouteChange);
+    };
   }, []);
 
   const navigateToPage = (pageId) => {
     setActivePage(pageId);
-    window.location.hash = pageId;
+    if (window.location.pathname !== '/') {
+      window.history.replaceState(null, '', `/#${pageId}`);
+    } else {
+      window.location.hash = pageId;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
