@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
+import { saveLocalLead } from '../lib/localStore';
 
 export default function QuoteModal({ isOpen, onClose }) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [phoneError, setPhoneError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
@@ -23,14 +25,31 @@ export default function QuoteModal({ isOpen, onClose }) {
     if (phoneError) setPhoneError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const digits = formData.phone.replace(/[^0-9]/g, '');
     if (digits.length < 10) {
       setPhoneError('Please enter a valid phone number (at least 10 digits)');
       return;
     }
-    setSubmitted(true);
+
+    setSubmitting(true);
+    try {
+      const resp = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, source: 'quote' }),
+      });
+      const data = await resp.json();
+      if (data.persisted === 'local' || !resp.ok) {
+        saveLocalLead({ ...formData, source: 'quote' });
+      }
+    } catch {
+      saveLocalLead({ ...formData, source: 'quote' });
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const resetAndClose = () => {
@@ -337,6 +356,7 @@ export default function QuoteModal({ isOpen, onClose }) {
 
               <button
                 type="submit"
+                disabled={submitting}
                 style={{
                   background: '#C2F361',
                   color: '#0F0C19',

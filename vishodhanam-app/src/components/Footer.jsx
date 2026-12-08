@@ -1,12 +1,26 @@
 import React, { useState } from 'react';
+import { saveLocalSubscriber } from '../lib/localStore';
 
 export default function Footer({ onOpenQuote, onNavigate }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (email) {
+    if (!email) return;
+    try {
+      const resp = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await resp.json();
+      if (data.persisted === 'local' || !resp.ok) {
+        saveLocalSubscriber(email);
+      }
+    } catch {
+      saveLocalSubscriber(email);
+    } finally {
       setSubscribed(true);
       setEmail('');
     }
@@ -164,7 +178,14 @@ export default function Footer({ onOpenQuote, onNavigate }) {
           <div className="row">
             <div className="col-lg-12">
               <div className="copyright-text text-center">
-                <a href="#home">&copy; Vishodhanam 2026</a> . WasteBin Solutions India Pvt. Ltd. All rights reserved.
+                <a href="#home">&copy; Vishodhanam 2026</a> . WasteBin Solutions India Pvt. Ltd. All rights reserved. ·{' '}
+                <a
+                  href="#admin"
+                  onClick={(e) => handleNav('admin', e)}
+                  style={{ color: '#C2F361', textDecoration: 'none', fontWeight: 600 }}
+                >
+                  Operations Panel
+                </a>
               </div>
             </div>
           </div>

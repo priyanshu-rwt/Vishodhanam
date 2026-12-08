@@ -1,10 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import PageBanner from '../components/PageBanner';
-import { X } from 'lucide-react';
+import { X, Video } from 'lucide-react';
+import { getLocalVideos } from '../lib/localStore';
+import { parseVideoSource } from '../lib/videoHelper';
 
 export default function MediaPage({ onOpenQuote, onNavigate }) {
   const [filter, setFilter] = useState('all');
   const [lightboxImg, setLightboxImg] = useState(null);
+  const [recordedVideos, setRecordedVideos] = useState([]);
+  const [activeVideo, setActiveVideo] = useState(null);
+
+  useEffect(() => {
+    let mounted = true;
+    async function loadPublicVideos() {
+      try {
+        const resp = await fetch('/api/videos');
+        const data = await resp.json();
+        if (!mounted) return;
+        const list = data.configured ? data.videos : getLocalVideos(true);
+        setRecordedVideos(list || []);
+      } catch {
+        if (mounted) setRecordedVideos(getLocalVideos(true));
+      }
+    }
+    loadPublicVideos();
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const galleryItems = [
     {
@@ -224,6 +247,173 @@ export default function MediaPage({ onOpenQuote, onNavigate }) {
         </div>
       </section>
 
+      {/* Recorded Videos & Field Demos Section (Synced with Operations Panel) */}
+      <section className="py-5" style={{ background: '#14121E', padding: '75px 0', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div className="auto-container py-3">
+          <div className="sec-title text-center mb-5">
+            <div className="section-sub-title mb-2">
+              <span
+                style={{
+                  background: 'rgba(194, 243, 97, 0.15)',
+                  color: '#C2F361',
+                  border: '1px solid rgba(194, 243, 97, 0.4)',
+                  borderRadius: '30px',
+                  padding: '5px 22px',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '1.2px',
+                  display: 'inline-block'
+                }}
+              >
+                Recorded Video Library
+              </span>
+            </div>
+            <div className="section-title">
+              <h1
+                className="title-anim"
+                style={{
+                  color: '#FFFFFF',
+                  fontSize: 'clamp(28px, 3.3vw, 44px)',
+                  fontWeight: 700,
+                  lineHeight: '1.25',
+                  marginTop: '12px'
+                }}
+              >
+                Recorded Demos &amp; Sorting Clips
+              </h1>
+            </div>
+            <p
+              className="mt-3"
+              style={{
+                color: 'rgba(255, 255, 255, 0.8)',
+                fontSize: '16px',
+                maxWidth: '700px',
+                margin: '0 auto',
+                lineHeight: '1.6'
+              }}
+            >
+              Watch real Vishodhanam AI sorting demonstrations, hydraulic compaction cycles, and field deployment clips.
+            </p>
+          </div>
+
+          {recordedVideos.length === 0 ? (
+            <div
+              style={{
+                background: '#171522',
+                border: '1px dashed rgba(194, 243, 97, 0.35)',
+                borderRadius: '20px',
+                padding: '44px 24px',
+                textAlign: 'center',
+                maxWidth: '720px',
+                margin: '0 auto',
+              }}
+            >
+              <Video size={38} color="#C2F361" style={{ marginBottom: '12px' }} />
+              <h4 style={{ color: '#FFFFFF', fontSize: '19px', fontWeight: 700, marginBottom: '8px' }}>
+                Recorded Video Showcase Ready
+              </h4>
+              <p style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '14px', marginBottom: '18px' }}>
+                Upload MP4 recordings or attach demo URLs from the Operations Panel to publish them live here.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  if (onNavigate) onNavigate('admin');
+                }}
+                style={{
+                  background: '#C2F361',
+                  color: '#0F0C19',
+                  border: 'none',
+                  borderRadius: '30px',
+                  padding: '10px 24px',
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Manage Videos in Operations Panel
+              </button>
+            </div>
+          ) : (
+            <div className="row">
+              {recordedVideos.map((vid) => (
+                <div key={vid.id} className="col-lg-4 col-md-6 mb-4">
+                  <div className="media-gallery-card h-100" onClick={() => setActiveVideo(vid)}>
+                    <div
+                      className="media-card-thumb"
+                      style={{
+                        background: 'linear-gradient(135deg, #1E1B2E, #0D0C14)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: '60px',
+                          height: '60px',
+                          borderRadius: '50%',
+                          background: 'rgba(194, 243, 97, 0.94)',
+                          color: '#0F0C19',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          boxShadow: '0 8px 25px rgba(194, 243, 97, 0.45)',
+                        }}
+                      >
+                        <i className="fa-solid fa-play" style={{ marginLeft: '3px', fontSize: '18px' }}></i>
+                      </div>
+                      <span className="media-card-badge">{vid.category}</span>
+                      {vid.duration && (
+                        <span
+                          style={{
+                            position: 'absolute',
+                            bottom: '12px',
+                            right: '12px',
+                            background: 'rgba(0, 0, 0, 0.75)',
+                            color: '#FFFFFF',
+                            padding: '3px 9px',
+                            borderRadius: '6px',
+                            fontSize: '11.5px',
+                            fontWeight: 700,
+                          }}
+                        >
+                          {vid.duration}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="media-card-content">
+                      <div style={{ fontSize: '11.5px', color: '#C2F361', fontWeight: 700, marginBottom: '4px' }}>
+                        {vid.bin_name}
+                      </div>
+                      <h4>{vid.title}</h4>
+                      <p style={{ color: 'rgba(255, 255, 255, 0.75)', fontSize: '13.5px', lineHeight: '1.6' }}>
+                        {vid.description || 'Recorded hardware sorting & deployment footage.'}
+                      </p>
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          color: 'var(--primary-color)',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          marginTop: '12px',
+                        }}
+                      >
+                        Watch Video <i className="fa-solid fa-play"></i>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Press Articles (Serenic Blog Style) */}
       <section className="py-5" style={{ background: '#121019', padding: '80px 0' }}>
         <div className="auto-container py-4">
@@ -333,7 +523,59 @@ export default function MediaPage({ onOpenQuote, onNavigate }) {
         </div>
       </section>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Video Modal */}
+      {activeVideo && (() => {
+        const srcInfo = parseVideoSource(activeVideo.video_url);
+        return (
+          <div className="lightbox-modal" onClick={() => setActiveVideo(null)}>
+            <div className="lightbox-box" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '880px' }}>
+              <button
+                className="modal-close-btn"
+                onClick={() => setActiveVideo(null)}
+                style={{ zIndex: 10 }}
+              >
+                <X size={20} />
+              </button>
+
+              <div style={{ background: '#000000' }}>
+                {srcInfo.type === 'iframe' ? (
+                  <iframe
+                    title={activeVideo.title}
+                    src={srcInfo.src}
+                    style={{ width: '100%', height: '480px', border: 'none', display: 'block' }}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video
+                    src={srcInfo.src}
+                    controls
+                    autoPlay
+                    playsInline
+                    style={{ width: '100%', maxHeight: '500px', display: 'block', background: '#000000' }}
+                  />
+                )}
+              </div>
+
+              <div className="lightbox-info">
+                <span className="media-card-badge" style={{ position: 'static', display: 'inline-block', marginBottom: '8px' }}>
+                  {activeVideo.bin_name} · {activeVideo.category}
+                </span>
+                <h3 style={{ fontSize: '22px', color: '#fff', marginBottom: '6px' }}>
+                  {activeVideo.title}
+                </h3>
+                {activeVideo.description && (
+                  <p style={{ color: 'var(--text-color)', fontSize: '14px', margin: 0 }}>
+                    {activeVideo.description}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Lightbox Image Modal */}
       {lightboxImg && (
         <div className="lightbox-modal" onClick={() => setLightboxImg(null)}>
           <div className="lightbox-box" onClick={(e) => e.stopPropagation()}>

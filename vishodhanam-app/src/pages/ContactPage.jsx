@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import PageBanner from '../components/PageBanner';
+import { saveLocalLead } from '../lib/localStore';
 
 export default function ContactPage({ onNavigate }) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [phoneError, setPhoneError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
@@ -19,14 +21,40 @@ export default function ContactPage({ onNavigate }) {
     if (phoneError) setPhoneError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const digits = formData.phone.replace(/[^0-9]/g, '');
     if (digits.length < 10) {
       setPhoneError('Please enter a valid phone number (at least 10 digits)');
       return;
     }
-    setSubmitted(true);
+
+    setSubmitting(true);
+    const payload = {
+      source: 'contact',
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      organization: formData.subject,
+      message: formData.message,
+    };
+
+    try {
+      const resp = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await resp.json();
+      if (data.persisted === 'local' || !resp.ok) {
+        saveLocalLead(payload);
+      }
+    } catch {
+      saveLocalLead(payload);
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   return (
@@ -425,6 +453,7 @@ export default function ContactPage({ onNavigate }) {
                       <div className="col-lg-12 mt-3">
                         <button
                           type="submit"
+                          disabled={submitting}
                           style={{
                             background: '#0F0C19',
                             color: '#FFFFFF',

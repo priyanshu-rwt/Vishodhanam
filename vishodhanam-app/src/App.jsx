@@ -10,6 +10,7 @@ import AboutPage from './pages/AboutPage';
 import ProductsPage from './pages/ProductsPage';
 import MediaPage from './pages/MediaPage';
 import ContactPage from './pages/ContactPage';
+import AdminPanelPage from './pages/AdminPanelPage';
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
@@ -19,7 +20,9 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (['home', 'about', 'products', 'media', 'contact'].includes(hash)) {
+      if (hash === 'panel' || hash === 'admin') {
+        setActivePage('admin');
+      } else if (['home', 'about', 'products', 'media', 'contact'].includes(hash)) {
         setActivePage(hash);
       }
     };
@@ -75,6 +78,10 @@ export default function App() {
 
         {activePage === 'contact' && (
           <ContactPage onNavigate={navigateToPage} />
+        )}
+
+        {activePage === 'admin' && (
+          <AdminPanelPage onNavigate={navigateToPage} />
         )}
       </main>
 
