@@ -524,10 +524,11 @@ export default function AdminPanelPage({ onNavigate }) {
     return (
       <div
         style={{
-          minHeight: '92vh',
-          background: 'radial-gradient(circle at top right, rgba(194, 243, 97, 0.12), #0F0C19 55%)',
-          paddingTop: '140px',
-          paddingBottom: '80px',
+          minHeight: '100vh',
+          backgroundColor: '#0F0C19',
+          backgroundImage: 'radial-gradient(circle at top right, rgba(194, 243, 97, 0.14), rgba(15, 12, 25, 0.98) 55%)',
+          paddingTop: '125px',
+          paddingBottom: '60px',
           display: 'flex',
           alignItems: 'center',
         }}
@@ -538,7 +539,7 @@ export default function AdminPanelPage({ onNavigate }) {
               background: '#171522',
               border: '1px solid rgba(194, 243, 97, 0.3)',
               borderRadius: '24px',
-              padding: '38px 32px',
+              padding: '32px 30px',
               boxShadow: '0 25px 60px rgba(0, 0, 0, 0.6)',
               color: '#FFFFFF',
             }}
@@ -569,7 +570,7 @@ export default function AdminPanelPage({ onNavigate }) {
             </div>
 
             <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.6', marginBottom: '22px' }}>
-              Access live SmartBin Blynk telemetry (`v0–v6`), recorded camera &amp; demo videos, and website quote leads.
+              Access live SmartBin Blynk telemetry (v0–v6), recorded camera &amp; demo videos, and website quote leads.
             </p>
 
             {/* Login Method Tabs */}
